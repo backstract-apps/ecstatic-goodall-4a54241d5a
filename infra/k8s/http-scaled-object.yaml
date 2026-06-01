@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: ecstatic-goodall-4a54241d5a-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-ca3bf4-coll-2d1074a7ef4b44e09b6573279dcd8e1c/ # e.g. /infallible-naveen-... ecstatic-goodall-4a54241d5a/
+  scaleTargetRef:
+    name: ecstatic-goodall-4a54241d5a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: ecstatic-goodall-4a54241d5a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
